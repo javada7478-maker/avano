@@ -1,4 +1,4 @@
-<!doctype html>
+doctype html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -43,4 +43,4 @@
  $('submitAd').onclick=async()=>{const {data:{session}}=await sb.auth.getSession();if(!session){$('adStatus').textContent='ابتدا وارد حساب شو.';return}const title=$('adTitle').value.trim(),description=$('adDescription').value.trim(),price=Number($('adPrice').value||0),city=$('adCity').value.trim(),category_id=$('adCategory').value||null;if(!title||!city||!category_id||price<0){$('adStatus').textContent='عنوان، شهر، دسته‌بندی و قیمت معتبر را وارد کن.';return}$('submitAd').disabled=true;$('adStatus').textContent='در حال ثبت…';const {error}=await sb.from('ads').insert({user_id:session.user.id,title,description,price,city,category_id,status:'pending'});$('submitAd').disabled=false;if(error){$('adStatus').textContent='ثبت ناموفق: '+error.message;return}$('adStatus').textContent='آگهی ثبت شد و پس از بررسی نمایش داده می‌شود.';$('adTitle').value='';$('adDescription').value='';$('adPrice').value='';$('adCity').value='';setTimeout(()=>modal('adModal',false),1200)};
  if(savedUrl&&savedKey)connect(savedUrl,savedKey);else{setConnected(false,'اتصال تنظیم نشده');msg('برای شروع، اتصال Supabase را از بخش پایین تنظیم کن.')} 
 })();
-</script></body></html>
+</script
