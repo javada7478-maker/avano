@@ -17,6 +17,30 @@
 .card h3{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.6}
 .heart{left:auto;right:8px;top:8px;width:29px;height:29px}
 @media(min-width:650px){.photo{width:140px;min-width:140px;height:126px;flex-basis:140px}}
+
+/* Home polish */
+.header{box-shadow:0 10px 28px #101d3620}
+.hero{padding-top:25px}
+.searchbox{border:1px solid #edf0f5}
+.searchbox:focus-within{box-shadow:0 0 0 3px #e7bd6340,0 8px 22px #0002}
+.section-head{padding:0 2px}
+.section-head h2{font-weight:900;letter-spacing:-.2px}
+.category{transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;min-height:83px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:700}
+.category:active{transform:scale(.97)}
+.card{min-height:124px;border-radius:17px;transition:transform .16s ease,box-shadow .16s ease}
+.card:active{transform:scale(.992)}
+.photo{height:124px;border-radius:0;background:#eef1f6}
+.photo img{transition:transform .25s ease}
+.cardbody{padding:11px 13px}
+.card h3{font-size:13px;font-weight:800;margin:0 0 8px;color:#202c42}
+.price{font-size:14px;line-height:1.6}
+.city{font-size:11px;margin-top:6px}
+.heart{box-shadow:0 2px 8px #101d3620;z-index:1}
+.toolbar{scrollbar-width:none}
+.toolbar::-webkit-scrollbar{display:none}
+.empty{box-shadow:var(--shadow)}
+@media(min-width:650px){.card{min-height:138px}.photo{height:138px}.cardbody{padding:14px 17px}.card h3{font-size:14px}.price{font-size:15px}}
+
 </style>
 </head>
 <body>
