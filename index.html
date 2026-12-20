@@ -41,6 +41,18 @@
 .empty{box-shadow:var(--shadow)}
 @media(min-width:650px){.card{min-height:138px}.photo{height:138px}.cardbody{padding:14px 17px}.card h3{font-size:14px}.price{font-size:15px}}
 
+
+/* Premium mobile bottom navigation */
+.nav{left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));padding:8px 7px 7px;gap:3px;justify-content:space-between;align-items:center;background:rgba(255,255,255,.94);border:1px solid #e6eaf1;border-radius:22px;box-shadow:0 8px 30px rgba(16,29,54,.16);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.nav button{position:relative;display:flex;flex:1 1 0;min-width:0;min-height:53px;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:5px 1px;border-radius:15px;color:#8791a2;font-size:10px;font-weight:600;transition:background .18s ease,color .18s ease,transform .18s ease}
+.nav button b{display:grid;place-items:center;width:27px;height:25px;font-size:21px;line-height:1;font-weight:500;transition:transform .18s ease}
+.nav button.active{background:#eef2f9;color:#182b4b;font-weight:900}
+.nav button.active b{color:#b68a32;transform:translateY(-1px)}
+.nav button#postAd{align-self:center;min-height:53px;margin:0 1px;background:linear-gradient(145deg,#d9b45e,#b88a32);color:#17243b;border:0;border-radius:16px;box-shadow:0 5px 13px rgba(166,124,42,.28);font-weight:900}
+.nav button#postAd b{width:31px;height:27px;font-size:25px;font-weight:500}
+.nav button:active{transform:scale(.96)}
+.app{padding-bottom:105px}
+@media(min-width:650px){.nav{left:50%;right:auto;transform:translateX(-50%);width:min(680px,calc(100% - 32px));bottom:12px}.nav button{font-size:11px}}
 </style>
 </head>
 <body>
