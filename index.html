@@ -53,11 +53,33 @@
 .nav button:active{transform:scale(.96)}
 .app{padding-bottom:105px}
 @media(min-width:650px){.nav{left:50%;right:auto;transform:translateX(-50%);width:min(680px,calc(100% - 32px));bottom:12px}.nav button{font-size:11px}}
+
+/* Colorful AVANO welcome spotlight */
+.header{background:radial-gradient(circle at 88% 14%,#315d82 0,transparent 34%),linear-gradient(135deg,#101d36 0%,#1b3555 58%,#28496a 100%);padding-bottom:25px;overflow:hidden}
+.hero{padding-top:19px}
+.avano-spotlight{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:190px;margin:0 0 20px;padding:20px 17px;border:1px solid #ffffff35;border-radius:25px;overflow:hidden;background:linear-gradient(112deg,#ffcf70 0%,#ff986d 42%,#e66d91 72%,#8875d4 100%);box-shadow:0 14px 30px #050d1d55}
+.spotlight-glow{position:absolute;z-index:-1;width:190px;height:190px;border-radius:50%;background:#fff7;filter:blur(2px);left:-62px;top:-95px}
+.spotlight-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;max-width:65%;color:#18243b}
+.spotlight-kicker{font-size:10px;font-weight:900;letter-spacing:.3px;background:#ffffffa8;border:1px solid #ffffffa8;border-radius:30px;padding:4px 9px;margin-bottom:8px}
+.spotlight-copy strong{font-size:clamp(20px,5.3vw,28px);line-height:1.55;font-weight:1000;letter-spacing:-.5px}
+.spotlight-copy small{font-size:10px;font-weight:700;color:#27344b;margin-top:5px;line-height:1.8}
+.spotlight-tags{display:flex;gap:6px;margin-top:11px;flex-wrap:wrap}
+.spotlight-tags span{font-size:9px;font-weight:900;color:#fff;background:#172943d9;border-radius:30px;padding:4px 9px}
+.spotlight-art{position:relative;flex:0 0 36%;height:145px;display:grid;place-items:center}
+.spotlight-art b{position:absolute;bottom:3px;right:50%;transform:translateX(50%);font-size:13px;letter-spacing:3px;color:#fff;text-shadow:0 2px 8px #26304b88}
+.spotlight-orbit{position:absolute;width:116px;height:116px;border:1px dashed #ffffffb8;border-radius:50%;transform:rotate(-20deg)}
+.spot-icon{position:absolute;display:grid;place-items:center;width:45px;height:45px;border:1px solid #ffffffa8;border-radius:15px;background:#ffffffd9;box-shadow:0 8px 18px #49364b30;font-size:24px}
+.spot-car{top:1px;right:25px;transform:rotate(8deg)}
+.spot-phone{top:35px;left:1px;transform:rotate(-9deg)}
+.spot-home{bottom:17px;right:7px;transform:rotate(-7deg)}
+.spot-box{bottom:22px;left:30px;transform:rotate(9deg)}
+@media(max-width:370px){.avano-spotlight{padding:15px 12px;min-height:172px}.spotlight-art{flex-basis:34%;transform:scale(.88);transform-origin:center}.spotlight-copy{max-width:68%}.spotlight-copy strong{font-size:19px}}
+@media(min-width:650px){.avano-spotlight{min-height:220px;padding:26px 30px}.spotlight-art{height:170px}.spotlight-orbit{width:145px;height:145px}.spot-icon{width:54px;height:54px;font-size:28px}.spotlight-copy strong{font-size:32px}}
 </style>
 </head>
 <body>
 <div class="app">
-<header class="header"><div class="topbar"><div><div class="brand">آوانو</div><div class="tag">بازار آنلاین خرید و فروش</div></div><button class="profile-btn" id="profileTop">حساب من</button></div><div class="hero"><h1>هرچی می‌خوای، اینجاست!</h1><p>کالا و خدمات موردنظرت رو پیدا کن یا آگهی خودت رو ثبت کن.</p><div class="searchbox"><input id="search" placeholder="مثلاً موبایل، خودرو، خدمات..." aria-label="جستجو"><button class="primary" id="searchBtn">جستجو</button></div></div></header>
+<header class="header"><div class="topbar"><div><div class="brand">آوانو</div><div class="tag">بازار آنلاین خرید و فروش</div></div><button class="profile-btn" id="profileTop">حساب من</button></div><div class="hero"><div class="avano-spotlight"><div class="spotlight-glow"></div><div class="spotlight-copy"><span class="spotlight-kicker">بازار آنلاین آوانو</span><strong>هرچی می‌خوای،<br>اینجا پیداش می‌کنی!</strong><small>خرید، فروش و معرفی خدمات؛ همه در یک‌جا</small><div class="spotlight-tags"><span>خرید آسان</span><span>فروش سریع</span></div></div><div class="spotlight-art"><div class="spotlight-orbit"></div><span class="spot-icon spot-car">🚗</span><span class="spot-icon spot-phone">📱</span><span class="spot-icon spot-home">🏡</span><span class="spot-icon spot-box">🛍️</span><b>AVANO</b></div></div><h1>هرچی می‌خوای، اینجاست!</h1><p>کالا و خدمات موردنظرت رو پیدا کن یا آگهی خودت رو ثبت کن.</p><div class="searchbox"><input id="search" placeholder="مثلاً موبایل، خودرو، خدمات..." aria-label="جستجو"><button class="primary" id="searchBtn">جستجو</button></div></div></header>
 <main class="wrap">
 <section class="section" id="homeCategories"><div class="section-head"><h2>دسته‌بندی‌ها</h2><span class="muted">انتخاب دسته موردنظر</span></div><div class="categories" id="categories"></div></section>
 <section class="section"><div class="section-head"><h2 id="listingHeading">تازه‌های آوانو</h2><span class="muted" id="resultCount"></span></div><div class="toolbar" id="filters"><button class="chip active" data-sort="new">جدیدترین</button><button class="chip" data-sort="cheap">ارزان‌ترین</button><button class="chip" data-sort="expensive">گران‌ترین</button><button class="chip" data-sort="all">همه شهرها</button></div><div class="grid" id="listings"></div></section>
