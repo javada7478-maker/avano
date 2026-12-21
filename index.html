@@ -444,15 +444,15 @@ async function updatePromotion(id,status){
  const amount=Number(document.getElementById('promoAmount_'+id)?.value||0),days=Number(document.getElementById('promoDays_'+id)?.value||7);
  if(amount<0||!Number.isInteger(amount)||days<1||days>365||!Number.isInteger(days)){toast('مبلغ یا مدت نمایش معتبر نیست.');return}
  const promo=promotions.find(p=>p.id===id);
- if(status==='active'&&promo?.payment_status!=='submitted'&&promo?.payment_status!=='approved'){toast('ابتدا باید مشتری رسید پرداخت را ارسال کند.');return}
- if(promo?.type==='bump'&&status==='active'){
-  if(!promo.ad_id){toast('این درخواست به آگهی متصل نیست.');return}
-  const {error:adError}=await db.from('avano_ads').update({created_at:new Date().toISOString()}).eq('id',promo.ad_id);
-  if(adError){toast('بالاآوردن آگهی ناموفق بود: '+adError.message);return}
- }
- const payload={status,amount,duration_days:days};if(status==='active')payload.payment_status='approved';if(status==='rejected'&&promo?.payment_status==='submitted')payload.payment_status='rejected';
- if(status==='active'){const start=new Date();payload.starts_at=start.toISOString();payload.ends_at=new Date(start.getTime()+days*86400000).toISOString()}
- const {error}=await db.from('avano_promotions').update(payload).eq('id',id);
+ if(!promo){toast('درخواست تبلیغ پیدا نشد؛ فهرست را تازه‌سازی کن.');return}
+ if(status==='active'&&promo.payment_status!=='submitted'&&promo.payment_status!=='approved'){toast('ابتدا باید مشتری رسید پرداخت را ارسال کند.');return}
+ if(status==='active'&&promo.type==='bump'&&!promo.ad_id){toast('این درخواست به آگهی متصل نیست.');return}
+ const {error}=await db.rpc('avano_admin_update_promotion',{
+  p_promo_id:id,
+  p_new_status:status,
+  p_amount:amount,
+  p_duration_days:days
+ });
  if(error){toast('به‌روزرسانی تبلیغ ناموفق بود: '+error.message);return}
  toast(status==='active'?'درخواست تأیید و فعال شد.':status==='paused'?'تبلیغ متوقف شد.':'درخواست رد شد.');
  await refresh();
