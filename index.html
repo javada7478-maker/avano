@@ -299,7 +299,15 @@ async function detail(id){
  let a=ads.find(x=>x.id===id);if(!a)return;
  if(a.status==='approved'&&a.user_id!==user?.id){const {error:viewError}=await db.rpc('avano_increment_ad_views',{ad_uuid:id});if(viewError)console.warn('AVANO_VIEW_COUNT_ERROR',viewError);else{a.views_count=Number(a.views_count||0)+1}}
  let seller={};
- if(a.user_id){const {data}=await db.from('avano_profiles').select('display_name,phone,city').eq('id',a.user_id).maybeSingle();seller=data||{}}
+ if(a.user_id){
+  if(a.user_id===user?.id){
+   const {data,error}=await db.from('avano_profiles').select('display_name,phone,city').eq('id',a.user_id).maybeSingle();
+   if(error)console.warn('AVANO_OWN_SELLER_PROFILE_ERROR',error);else seller=data||{};
+  }else if(a.status==='approved'){
+   const {data,error}=await db.rpc('avano_public_seller_profile',{ad_uuid:id});
+   if(error)console.warn('AVANO_PUBLIC_SELLER_PROFILE_ERROR',error);else seller=Array.isArray(data)?(data[0]||{}):(data||{});
+  }
+ }
  let imgs=Array.isArray(a.image_urls)?a.image_urls:[];
  let raw=a.description||'',marker='[[AVANO_DETAILS]]',mi=raw.lastIndexOf(marker),specs={};
  if(mi>=0){try{specs=JSON.parse(raw.slice(mi+marker.length).trim())||{}}catch(e){}raw=raw.slice(0,mi).trim()}
