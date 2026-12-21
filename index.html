@@ -273,38 +273,46 @@ function toast(t){$('toast').textContent=t;$('toast').classList.remove('hide');s
 async function updateAdminNotifications(silent=false){if(!user||!profileData.is_admin){adminPendingCount=0;$('adminNotify').classList.add('hide');return}const {count,error}=await db.from('avano_ads').select('id',{count:'exact',head:true}).eq('status','pending');if(error){console.warn('AVANO_ADMIN_NOTIFY_ERROR',error.message);return}const next=Number(count||0),increase=next>adminPendingCount;adminPendingCount=next;$('adminNotify').classList.remove('hide');$('adminNotifyCount').textContent=fa(next);$('adminNotifyCount').classList.toggle('hide',next===0);if(increase&&!silent)toast('🔔 درخواست جدید برای تأیید آگهی داری.');}
 function startAdminNotifications(){if(adminNotifyTimer){clearInterval(adminNotifyTimer);adminNotifyTimer=null}if(adminNotifyChannel){db.removeChannel(adminNotifyChannel);adminNotifyChannel=null}if(!user||!profileData.is_admin){adminPendingCount=0;$('adminNotify').classList.add('hide');return}updateAdminNotifications(true);adminNotifyChannel=db.channel('avano-admin-pending-'+user.id).on('postgres_changes',{event:'*',schema:'public',table:'avano_ads'},()=>updateAdminNotifications(false)).subscribe();adminNotifyTimer=setInterval(()=>updateAdminNotifications(false),30000);$('adminNotify').classList.remove('hide');}
 function supportBot(){
- let history=[{who:'bot',text:'سلام! من راهنمای پشتیبانی آوانو هستم. درباره ثبت آگهی، هزینه‌ها، پرداخت، نردبان یا پیام‌ها سؤال کن.'}];
+ let history=[{who:'bot',text:'سلام! من دستیار هوشمند پشتیبانی آوانو هستم. درباره ثبت آگهی، هزینه‌ها، پرداخت، نردبان یا پیام‌ها سؤال کن.'}];
  const suggestions=['ثبت آگهی چطور است؟','هزینه ثبت آگهی چقدر است؟','چطور پرداخت کنم؟','نردبان چیست؟','آگهی من نمایش داده نمی‌شود'];
- const answer=q=>{
-  const t=q.replace(/ي/g,'ی').replace(/ك/g,'ک').toLowerCase();
-  if(/سلام|درود|وقت بخیر/.test(t))return 'سلام، خوش آمدی 🌷 چه کمکی از دستم برمی‌آید؟ می‌توانی از گزینه‌های پایین هم استفاده کنی.';
-  if(/هزینه|قیمت|مبلغ|رایگان|پول|تعرفه/.test(t))return 'در آوانو دو آگهی اول هر حساب رایگان است. از آگهی سوم به بعد، هزینه ثبت طبق مبلغی که هنگام ثبت آگهی نمایش داده می‌شود محاسبه می‌شود. مبلغ را پیش از پرداخت در همان صفحه بررسی کن.';
-  if(/ثبت آگهی|آگهی جدید|آگهی بگذار/.test(t))return 'برای ثبت آگهی، دکمه «ثبت آگهی» را در نوار پایین بزن؛ عنوان، دسته‌بندی، شهر و اطلاعات لازم را وارد کن و در پایان «ارسال آگهی برای بررسی» را انتخاب کن. آگهی پس از بررسی مدیر منتشر می‌شود.';
-  if(/پرداخت|رسید|کارت|واریز/.test(t))return 'اگر برای آگهی یا خدمات مبلغی نمایش داده شد، طبق اطلاعات پرداخت داخل همان صفحه واریز کن و تصویر رسید را همان‌جا بارگذاری و ارسال کن. رسیدها از بخش «حساب من» و «درخواست‌ها و رسیدهای پرداخت من» نیز قابل پیگیری‌اند.';
-  if(/نردبان|بالا آوردن|بالا بیار/.test(t))return 'نردبان، آگهی را دوباره به ابتدای فهرست آگهی‌ها می‌آورد تا بیشتر دیده شود. از بخش آگهی‌های خودت، درخواست نردبان را ثبت و مراحل پرداخت و ارسال رسید را دنبال کن.';
-  if(/نمایش داده نمی|منتشر|تایید|تأیید|در انتظار|رد شد/.test(t))return 'آگهی‌ها قبل از نمایش عمومی باید توسط مدیر بررسی شوند. وضعیت آگهی را در «آگهی‌های من» ببین. اگر مدت زیادی در انتظار بررسی مانده یا رد شده، جزئیات آگهی را بررسی کن و از همین پشتیبانی موضوع را دقیق بنویس.';
-  if(/پیام|چت|فروشنده|خریدار/.test(t))return 'برای گفتگو، وارد صفحه آگهی موردنظر شو و گزینه ارسال پیام به فروشنده را بزن. گفتگوها در بخش «پیام‌ها» در دسترس هستند.';
-  if(/حساب|ورود|رمز|ثبت.?نام/.test(t))return 'برای استفاده از امکانات حساب، از بخش «حساب من» وارد شو یا ثبت‌نام کن. اطلاعات نمایشی و شهر و شماره تماس را هم می‌توانی از همان بخش ویرایش کنی.';
-  if(/گزارش|تخلف|مشکل آگهی/.test(t))return 'برای گزارش یک آگهی، صفحه همان آگهی را باز کن و گزینه گزارش را انتخاب کن. گزارش برای بررسی مدیر ارسال می‌شود.';
-  if(/مدیر|پشتیبان|انسان|تماس|اپراتور/.test(t))return 'در حال حاضر این نسخه پاسخ‌گوی خودکار پرسش‌های پرتکرار است و هنوز اتصال زنده به اپراتور انسانی ندارد. لطفاً مشکل را با نام بخش و شرح کوتاه همین‌جا بنویس تا راهنمایی مناسب‌تری بدهم.';
-  return 'برای اینکه درست راهنمایی‌ات کنم، لطفاً نام بخش یا موضوع را مشخص‌تر بنویس؛ مثلاً ثبت آگهی، هزینه آگهی، پرداخت و رسید، نردبان، پیام‌ها یا وضعیت انتشار.';
- };
+ let busy=false;
  const draw=()=>{
   const log=document.getElementById('supportLog');if(!log)return;
   log.innerHTML=history.map(m=>'<div class="support-msg '+(m.who==='user'?'user':'bot')+'">'+esc(m.text)+'</div>').join('');
   log.scrollTop=log.scrollHeight;
-  const quick=document.getElementById('supportQuick');if(quick)quick.innerHTML=suggestions.map(x=>'<button type="button" data-support-q="'+esc(x)+'">'+esc(x)+'</button>').join('');
-  quick?.querySelectorAll('[data-support-q]').forEach(b=>b.onclick=()=>send(b.dataset.supportQ));
+  const quick=document.getElementById('supportQuick');if(quick){quick.innerHTML=suggestions.map(x=>'<button type="button" data-support-q="'+esc(x)+'" '+(busy?'disabled':'')+'>'+esc(x)+'</button>').join('');quick.querySelectorAll('[data-support-q]').forEach(b=>b.onclick=()=>send(b.dataset.supportQ))}
+  const sendButton=document.getElementById('supportSend');if(sendButton)sendButton.disabled=busy;
+  const input=document.getElementById('supportInput');if(input)input.disabled=busy;
  };
- const send=q=>{
-  q=String(q||'').trim();if(!q)return;
-  history.push({who:'user',text:q},{who:'bot',text:answer(q)});
+ const send=async q=>{
+  q=String(q||'').trim();if(!q||busy)return;
+  busy=true;
+  history.push({who:'user',text:q},{who:'bot',text:'در حال دریافت پاسخ...'});
   draw();
+  try{
+   const {data:sessionData,error:sessionError}=await db.auth.getSession();
+   const accessToken=sessionData?.session?.access_token;
+   if(sessionError||!accessToken)throw new Error('برای استفاده از پشتیبانی هوشمند، ابتدا وارد حساب آوانو شو.');
+   const response=await fetch(SUPABASE_URL+'/functions/v1/avano-support',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+accessToken},
+    body:JSON.stringify({message:q})
+   });
+   let payload={};try{payload=await response.json()}catch(_){}
+   if(!response.ok)throw new Error(payload.error||'ارتباط با دستیار برقرار نشد. کمی بعد دوباره تلاش کن.');
+   if(!payload.reply)throw new Error('پاسخ معتبری از دستیار دریافت نشد.');
+   history[history.length-1].text=payload.reply;
+  }catch(error){
+   history[history.length-1].text=error?.message||'خطایی رخ داد. لطفاً دوباره تلاش کن.';
+  }finally{
+   busy=false;draw();
+   const input=document.getElementById('supportInput');if(input)input.focus();
+  }
  };
- show(head('پشتیبانی آوانو')+'<div class="support-chat"><div class="support-log" id="supportLog" aria-live="polite"></div><div class="support-quick" id="supportQuick"></div><div class="support-compose"><input id="supportInput" maxlength="500" placeholder="سؤالت را بنویس..." aria-label="متن سؤال"><button id="supportSend" type="button">ارسال</button></div><div class="muted">راهنمای خودکار آوانو • پاسخ‌ها بر اساس راهنمای فعلی سایت هستند.</div></div>');
+ show(head('پشتیبانی آوانو')+'<div class="support-chat"><div class="support-log" id="supportLog" aria-live="polite"></div><div class="support-quick" id="supportQuick"></div><div class="support-compose"><input id="supportInput" maxlength="500" placeholder="سؤالت را بنویس..." aria-label="متن سؤال"><button id="supportSend" type="button">ارسال</button></div><div class="muted">پشتیبانی هوشمند آوانو</div></div>');
  draw();
  const input=document.getElementById('supportInput');
- const submit=()=>{send(input.value);input.value='';input.focus()};
+ const submit=()=>{const q=input.value;input.value='';send(q)};
  document.getElementById('supportSend').onclick=submit;
  input.addEventListener('keydown',e=>{if(e.key==='Enter')submit()});
 }
