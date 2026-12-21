@@ -239,6 +239,8 @@ body{background:
 .grid{grid-template-columns:minmax(0,1fr);gap:12px}
 @media(min-width:650px){.grid{grid-template-columns:minmax(0,1fr)}}
 
+
+.support-fab{position:fixed;z-index:40;right:16px;bottom:94px;border:0;border-radius:999px;padding:11px 16px;background:linear-gradient(135deg,#e7bd63,#f4d995);color:#17233a;font-weight:900;box-shadow:0 8px 24px #101d3640;display:flex;align-items:center;gap:8px}.support-fab span{font-size:19px}.support-chat{display:flex;flex-direction:column;gap:10px;max-height:min(62vh,560px);min-height:330px}.support-log{flex:1;overflow:auto;background:#f6f7fb;border:1px solid var(--line);border-radius:15px;padding:12px;display:flex;flex-direction:column;gap:9px}.support-msg{max-width:88%;padding:10px 12px;border-radius:14px;font-size:13px;white-space:pre-wrap;line-height:1.9}.support-msg.bot{align-self:flex-start;background:white;border:1px solid var(--line);border-bottom-right-radius:4px}.support-msg.user{align-self:flex-end;background:#eaf0fb;color:#18243a;border-bottom-left-radius:4px}.support-quick{display:flex;flex-wrap:wrap;gap:7px}.support-quick button{border:1px solid #dce2ed;background:#fff;border-radius:999px;padding:7px 10px;font-size:11px;color:var(--navy)}.support-compose{display:flex;gap:7px}.support-compose input{min-width:0;flex:1;border:1px solid var(--line);border-radius:12px;padding:10px;background:white}.support-compose button{border:0;border-radius:12px;padding:9px 14px;background:var(--navy);color:white;font-weight:800}@media(min-width:700px){.support-fab{right:calc((100vw - min(1100px,100vw))/2 + 18px)}}
 </style>
 </head>
 <body>
@@ -257,7 +259,7 @@ body{background:
 <button data-page="myads" aria-label="آگهی‌های من"><b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg></b><span>آگهی‌های من</span></button>
 <button data-page="profile" aria-label="حساب من"><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></b><span>حساب من</span></button>
 </nav>
-<div id="modalRoot"></div><div id="toast" class="toast hide"></div>
+<button class="support-fab" id="supportBotBtn" type="button"><span>✦</span> پشتیبانی آوانو</button><div id="modalRoot"></div><div id="toast" class="toast hide"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (()=>{
@@ -270,6 +272,42 @@ let user=null,profileData={},ads=[],categories=[],conversations=[],activeConvers
 function toast(t){$('toast').textContent=t;$('toast').classList.remove('hide');setTimeout(()=>$('toast').classList.add('hide'),2600)}
 async function updateAdminNotifications(silent=false){if(!user||!profileData.is_admin){adminPendingCount=0;$('adminNotify').classList.add('hide');return}const {count,error}=await db.from('avano_ads').select('id',{count:'exact',head:true}).eq('status','pending');if(error){console.warn('AVANO_ADMIN_NOTIFY_ERROR',error.message);return}const next=Number(count||0),increase=next>adminPendingCount;adminPendingCount=next;$('adminNotify').classList.remove('hide');$('adminNotifyCount').textContent=fa(next);$('adminNotifyCount').classList.toggle('hide',next===0);if(increase&&!silent)toast('🔔 درخواست جدید برای تأیید آگهی داری.');}
 function startAdminNotifications(){if(adminNotifyTimer){clearInterval(adminNotifyTimer);adminNotifyTimer=null}if(adminNotifyChannel){db.removeChannel(adminNotifyChannel);adminNotifyChannel=null}if(!user||!profileData.is_admin){adminPendingCount=0;$('adminNotify').classList.add('hide');return}updateAdminNotifications(true);adminNotifyChannel=db.channel('avano-admin-pending-'+user.id).on('postgres_changes',{event:'*',schema:'public',table:'avano_ads'},()=>updateAdminNotifications(false)).subscribe();adminNotifyTimer=setInterval(()=>updateAdminNotifications(false),30000);$('adminNotify').classList.remove('hide');}
+function supportBot(){
+ let history=[{who:'bot',text:'سلام! من راهنمای پشتیبانی آوانو هستم. درباره ثبت آگهی، هزینه‌ها، پرداخت، نردبان یا پیام‌ها سؤال کن.'}];
+ const suggestions=['ثبت آگهی چطور است؟','هزینه ثبت آگهی چقدر است؟','چطور پرداخت کنم؟','نردبان چیست؟','آگهی من نمایش داده نمی‌شود'];
+ const answer=q=>{
+  const t=q.replace(/ي/g,'ی').replace(/ك/g,'ک').toLowerCase();
+  if(/سلام|درود|وقت بخیر/.test(t))return 'سلام، خوش آمدی 🌷 چه کمکی از دستم برمی‌آید؟ می‌توانی از گزینه‌های پایین هم استفاده کنی.';
+  if(/هزینه|قیمت|مبلغ|رایگان|پول|تعرفه/.test(t))return 'در آوانو دو آگهی اول هر حساب رایگان است. از آگهی سوم به بعد، هزینه ثبت طبق مبلغی که هنگام ثبت آگهی نمایش داده می‌شود محاسبه می‌شود. مبلغ را پیش از پرداخت در همان صفحه بررسی کن.';
+  if(/ثبت آگهی|آگهی جدید|آگهی بگذار/.test(t))return 'برای ثبت آگهی، دکمه «ثبت آگهی» را در نوار پایین بزن؛ عنوان، دسته‌بندی، شهر و اطلاعات لازم را وارد کن و در پایان «ارسال آگهی برای بررسی» را انتخاب کن. آگهی پس از بررسی مدیر منتشر می‌شود.';
+  if(/پرداخت|رسید|کارت|واریز/.test(t))return 'اگر برای آگهی یا خدمات مبلغی نمایش داده شد، طبق اطلاعات پرداخت داخل همان صفحه واریز کن و تصویر رسید را همان‌جا بارگذاری و ارسال کن. رسیدها از بخش «حساب من» و «درخواست‌ها و رسیدهای پرداخت من» نیز قابل پیگیری‌اند.';
+  if(/نردبان|بالا آوردن|بالا بیار/.test(t))return 'نردبان، آگهی را دوباره به ابتدای فهرست آگهی‌ها می‌آورد تا بیشتر دیده شود. از بخش آگهی‌های خودت، درخواست نردبان را ثبت و مراحل پرداخت و ارسال رسید را دنبال کن.';
+  if(/نمایش داده نمی|منتشر|تایید|تأیید|در انتظار|رد شد/.test(t))return 'آگهی‌ها قبل از نمایش عمومی باید توسط مدیر بررسی شوند. وضعیت آگهی را در «آگهی‌های من» ببین. اگر مدت زیادی در انتظار بررسی مانده یا رد شده، جزئیات آگهی را بررسی کن و از همین پشتیبانی موضوع را دقیق بنویس.';
+  if(/پیام|چت|فروشنده|خریدار/.test(t))return 'برای گفتگو، وارد صفحه آگهی موردنظر شو و گزینه ارسال پیام به فروشنده را بزن. گفتگوها در بخش «پیام‌ها» در دسترس هستند.';
+  if(/حساب|ورود|رمز|ثبت.?نام/.test(t))return 'برای استفاده از امکانات حساب، از بخش «حساب من» وارد شو یا ثبت‌نام کن. اطلاعات نمایشی و شهر و شماره تماس را هم می‌توانی از همان بخش ویرایش کنی.';
+  if(/گزارش|تخلف|مشکل آگهی/.test(t))return 'برای گزارش یک آگهی، صفحه همان آگهی را باز کن و گزینه گزارش را انتخاب کن. گزارش برای بررسی مدیر ارسال می‌شود.';
+  if(/مدیر|پشتیبان|انسان|تماس|اپراتور/.test(t))return 'در حال حاضر این نسخه پاسخ‌گوی خودکار پرسش‌های پرتکرار است و هنوز اتصال زنده به اپراتور انسانی ندارد. لطفاً مشکل را با نام بخش و شرح کوتاه همین‌جا بنویس تا راهنمایی مناسب‌تری بدهم.';
+  return 'برای اینکه درست راهنمایی‌ات کنم، لطفاً نام بخش یا موضوع را مشخص‌تر بنویس؛ مثلاً ثبت آگهی، هزینه آگهی، پرداخت و رسید، نردبان، پیام‌ها یا وضعیت انتشار.';
+ };
+ const draw=()=>{
+  const log=document.getElementById('supportLog');if(!log)return;
+  log.innerHTML=history.map(m=>'<div class="support-msg '+(m.who==='user'?'user':'bot')+'">'+esc(m.text)+'</div>').join('');
+  log.scrollTop=log.scrollHeight;
+  const quick=document.getElementById('supportQuick');if(quick)quick.innerHTML=suggestions.map(x=>'<button type="button" data-support-q="'+esc(x)+'">'+esc(x)+'</button>').join('');
+  quick?.querySelectorAll('[data-support-q]').forEach(b=>b.onclick=()=>send(b.dataset.supportQ));
+ };
+ const send=q=>{
+  q=String(q||'').trim();if(!q)return;
+  history.push({who:'user',text:q},{who:'bot',text:answer(q)});
+  draw();
+ };
+ show(head('پشتیبانی آوانو')+'<div class="support-chat"><div class="support-log" id="supportLog" aria-live="polite"></div><div class="support-quick" id="supportQuick"></div><div class="support-compose"><input id="supportInput" maxlength="500" placeholder="سؤالت را بنویس..." aria-label="متن سؤال"><button id="supportSend" type="button">ارسال</button></div><div class="muted">راهنمای خودکار آوانو • پاسخ‌ها بر اساس راهنمای فعلی سایت هستند.</div></div>');
+ draw();
+ const input=document.getElementById('supportInput');
+ const submit=()=>{send(input.value);input.value='';input.focus()};
+ document.getElementById('supportSend').onclick=submit;
+ input.addEventListener('keydown',e=>{if(e.key==='Enter')submit()});
+}
 function close(){$('modalRoot').innerHTML=''}window.avanoClose=close;
 function show(html){$('modalRoot').innerHTML='<div class="modal" id="modalBg"><div class="sheet">'+html+'</div></div>';$('modalBg').addEventListener('click',e=>{if(e.target.id==='modalBg')close()})}
 function head(t){return '<div class="sheethead"><h2>'+t+'</h2><button class="x" onclick="window.avanoClose()">×</button></div>'}
@@ -504,7 +542,7 @@ function selectedCategoryName(){let o=$('aCat')?.selectedOptions[0];return o?.te
 function collectSpecs(){let o={};document.querySelectorAll('.spec-field').forEach(e=>{if(e.value.trim())o[e.dataset.spec]=e.value.trim()});return o}
 function form(){if(!user){auth();toast('برای ثبت آگهی ابتدا وارد حساب شو.');return}show(head('ثبت آگهی جدید')+'<label class="label">عنوان آگهی *</label><input class="field" id="aTitle" maxlength="90" placeholder="عنوان کالا یا خدمت"><label class="label">دسته‌بندی *</label><select class="field" id="aCat"><option value="">انتخاب دسته‌بندی</option>'+categoryList()+'</select><div id="categorySpecs"></div><div class="two"><div><label class="label">قیمت (تومان)</label><input class="field" id="aPrice" type="number" min="0" placeholder="۰ = توافقی"><div class="muted" id="aPriceText" style="margin:-8px 0 10px;color:#16805b;font-weight:bold">مبلغ وارد نشده</div></div><div><label class="label">شهر *</label><input class="field" id="aCity" value="'+esc(profileData.city||'')+'" placeholder="مثلاً مشهد"></div></div><label class="label">توضیحات تکمیلی</label><textarea class="field" id="aDesc" rows="3" maxlength="1200"></textarea><label class="label">عکس آگهی (اختیاری)</label><input class="field" id="aImage" type="file" accept="image/jpeg,image/png,image/webp"><button class="action" id="saveAd">ارسال آگهی برای بررسی</button><p class="muted">آگهی پس از تأیید مدیر در سایت برای همه نمایش داده می‌شود.</p>');$('aPrice').oninput=()=>{$('aPriceText').textContent=amountInWords($('aPrice').value)};$('aCat').onchange=()=>{$('categorySpecs').innerHTML=categoryFields(selectedCategoryName())};$('saveAd').onclick=saveAd}
 async function saveAd(){let title=$('aTitle').value.trim(),cat=$('aCat').value,city=$('aCity').value.trim(),price=Number($('aPrice').value||0),file=$('aImage').files[0];if(!title||!cat||!city||price<0){toast('عنوان، دسته‌بندی و شهر را کامل کن.');return}let image_urls=[],uploadedImagePath=null;if(file){if(!['image/jpeg','image/png','image/webp'].includes(file.type)){toast('فقط عکس‌های JPG، PNG یا WEBP قابل قبول هستند.');return}if(file.size>5*1024*1024){toast('حجم عکس باید کمتر از ۵ مگابایت باشد.');return}let ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg',path=user.id+'/'+crypto.randomUUID()+'.'+ext;let up=await db.storage.from('avano-images').upload(path,file,{upsert:false});if(up.error){toast('بارگذاری عکس: '+up.error.message);return}uploadedImagePath=path;let pub=db.storage.from('avano-images').getPublicUrl(path);image_urls=[pub.data.publicUrl]}let payload={user_id:user.id,category_id:categories.some(c=>c.id===cat)?cat:null,title,description:$('aDesc').value.trim()+'\n\n[[AVANO_DETAILS]]'+JSON.stringify(collectSpecs()),price,city,image_urls,status:'pending'};const {data:createdAd,error}=await db.from('avano_ads').insert(payload).select('id,ad_sequence,fee_amount,payment_status').single();if(error){if(uploadedImagePath)await db.storage.from('avano-images').remove([uploadedImagePath]);toast('ثبت آگهی ناموفق: '+error.message);return}close();page='myads';await refresh();if(Number(createdAd.fee_amount||0)>0){toast('آگهی ثبت شد؛ برای بررسی مدیر ابتدا هزینه را پرداخت و رسید را ارسال کن.');await showAdPayment(createdAd.id)}else{toast('آگهی رایگان ثبت شد و در انتظار تأیید مدیر است.')}}
-$('adminNotify').onclick=()=>{if(!user||!profileData.is_admin)return;page='admin';close();refresh()};$('searchBtn').onclick=async()=>{query=$('search').value.trim();page='home';category='';await refresh()};$('search').addEventListener('keydown',e=>{if(e.key==='Enter')$('searchBtn').click()});$('postAd').onclick=form;$('profileTop').onclick=profile;
+$('supportBotBtn').onclick=supportBot;$('adminNotify').onclick=()=>{if(!user||!profileData.is_admin)return;page='admin';close();refresh()};$('searchBtn').onclick=async()=>{query=$('search').value.trim();page='home';category='';await refresh()};$('search').addEventListener('keydown',e=>{if(e.key==='Enter')$('searchBtn').click()});$('postAd').onclick=form;$('profileTop').onclick=profile;
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=async()=>{page=b.dataset.page;if(page==='admin')adminAdPage=0;if(page==='reports')reportPage=0;if(page==='messages')conversationPage=0;category='';query='';$('search').value='';if(page==='profile'){profile();return}if((page==='myads'||page==='messages')&&!user){auth();return}await refresh()});
 (async()=>{const {data}=await db.auth.getSession();user=data.session?.user||null;if(user)await syncProfile();startAdminNotifications();await loadCategories();await refresh();db.auth.onAuthStateChange(async(_event,session)=>{user=session?.user||null;if(user)await syncProfile();else profileData={};startAdminNotifications();if(page==='myads'&&!user)page='home';await refresh()})})();
 })();
