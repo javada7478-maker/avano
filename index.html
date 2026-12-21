@@ -407,7 +407,7 @@ async function loadPromotions(){
  const {data,error}=await q.limit(60);
  if(error){promotions=[];toast('دریافت درخواست‌های تبلیغ ناموفق بود: '+error.message);return}
  promotions=data||[];
-  for(const p of promotions){if(p.receipt_path&&p.payment_status==='submitted'){const {data:signed}=await db.storage.from('avano-payment-receipts').createSignedUrl(p.receipt_path,3600);p.receipt_url=signed?.signedUrl||null}}
+  for(const p of promotions){if(p.receipt_path){const {data:signed}=await db.storage.from('avano-payment-receipts').createSignedUrl(p.receipt_path,3600);p.receipt_url=signed?.signedUrl||null}}
   const bumpIds=[...new Set(promotions.filter(p=>p.type==='bump'&&p.ad_id).map(p=>p.ad_id))];
   if(bumpIds.length){const {data:adRows}=await db.from('avano_ads').select('id,title,city').in('id',bumpIds);const byId=Object.fromEntries((adRows||[]).map(a=>[a.id,a.title]));promotions=promotions.map(p=>p.type==='bump'?({...p,ad_title:byId[p.ad_id]||p.title}):p)}
 }
