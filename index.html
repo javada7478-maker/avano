@@ -362,11 +362,19 @@ async function paymentSettings(){
 }
 async function myPayments(){
  if(!user){auth();return}
- const {data,error}=await db.from('avano_promotions').select('id,title,type,amount,status,duration_days,created_at,payment_status,receipt_path').eq('user_id',user.id).order('created_at',{ascending:false});
- if(error){toast('دریافت درخواست‌ها ناموفق بود: '+error.message);return}
- const rows=data||[],labels={unpaid:'در انتظار پرداخت',submitted:'رسید ارسال شده؛ در انتظار بررسی',approved:'پرداخت تأیید شده',rejected:'پرداخت رد شده'};
- show(head('درخواست‌ها و رسیدهای پرداخت من')+(rows.length?rows.map(p=>'<div class="profile-card" style="margin:10px 0"><b>'+esc(p.title||'درخواست تبلیغ')+'</b><div class="muted">مبلغ: '+fa(p.amount)+' تومان • وضعیت: '+esc(labels[p.payment_status]||'در انتظار پرداخت')+'</div><div class="muted">وضعیت درخواست: '+esc(p.status)+'</div>'+(p.status==='pending'&&Number(p.amount)>0&&p.payment_status!=='approved'?'<button class="action" style="width:100%;margin-top:9px" data-pay-request="'+p.id+'">مشاهده اطلاعات و ارسال رسید</button>':p.status==='pending'&&Number(p.amount)<=0?'<div class="muted" style="margin-top:8px">در انتظار تعیین مبلغ توسط مدیریت</div>':'')+'</div>').join(''):'<div class="empty">هنوز درخواستی ثبت نکرده‌ای.</div>'));
+ const [promoResult,adResult]=await Promise.all([
+  db.from('avano_promotions').select('id,title,type,amount,status,duration_days,created_at,payment_status,receipt_path').eq('user_id',user.id).order('created_at',{ascending:false}),
+  db.from('avano_ads').select('id,title,ad_sequence,fee_amount,status,payment_status,created_at').eq('user_id',user.id).gt('fee_amount',0).order('created_at',{ascending:false})
+ ]);
+ if(promoResult.error){toast('دریافت درخواست‌های تبلیغ ناموفق بود: '+promoResult.error.message);return}
+ if(adResult.error){toast('دریافت پرداخت آگهی‌ها ناموفق بود: '+adResult.error.message);return}
+ const rows=promoResult.data||[],paidAds=adResult.data||[];
+ const labels={unpaid:'در انتظار پرداخت',submitted:'رسید ارسال شده؛ در انتظار بررسی',approved:'پرداخت تأیید شده',rejected:'پرداخت رد شده'};
+ const promoHtml=rows.length?rows.map(p=>'<div class="profile-card" style="margin:10px 0"><b>'+esc(p.title||'درخواست تبلیغ')+'</b><div class="muted">مبلغ: '+fa(p.amount)+' تومان • وضعیت پرداخت: '+esc(labels[p.payment_status]||'در انتظار پرداخت')+'</div><div class="muted">وضعیت درخواست: '+esc(p.status)+'</div>'+(p.status==='pending'&&Number(p.amount)>0&&p.payment_status!=='approved'?'<button class="action" style="width:100%;margin-top:9px" data-pay-request="'+p.id+'">مشاهده اطلاعات و ارسال رسید</button>':p.status==='pending'&&Number(p.amount)<=0?'<div class="muted" style="margin-top:8px">در انتظار تعیین مبلغ توسط مدیریت</div>':'')+'</div>').join(''):'<div class="empty">درخواست تبلیغی ثبت نکرده‌ای.</div>';
+ const adHtml=paidAds.length?paidAds.map(a=>'<div class="profile-card" style="margin:10px 0"><b>'+esc(a.title||'آگهی')+'</b><div class="muted">آگهی شماره '+fa(a.ad_sequence||0)+' • هزینه: '+fa(a.fee_amount)+' تومان</div><div class="muted">وضعیت پرداخت: '+esc(labels[a.payment_status]||'نامشخص')+'</div><div class="muted">وضعیت آگهی: '+esc(({pending:'در انتظار بررسی',approved:'منتشر شده',rejected:'رد شده'})[a.status]||a.status||'نامشخص')+'</div>'+(a.payment_status==='unpaid'||a.payment_status==='rejected'?'<button class="action" style="width:100%;margin-top:9px" data-adpay="'+a.id+'">پرداخت هزینه و ارسال رسید</button>':'')+'</div>').join(''):'<div class="empty">هنوز آگهیِ دارای هزینه ثبت نکرده‌ای.</div>';
+ show(head('درخواست‌ها و رسیدهای پرداخت من')+'<h3>هزینه ثبت آگهی</h3>'+adHtml+'<h3 style="margin-top:20px">تبلیغات و نردبان آگهی</h3>'+promoHtml);
  document.querySelectorAll('[data-pay-request]').forEach(b=>b.onclick=()=>showPromotionPayment(b.dataset.payRequest));
+ document.querySelectorAll('[data-adpay]').forEach(b=>b.onclick=()=>showAdPayment(b.dataset.adpay));
 }
 async function showPromotionPayment(id){
  if(!user)return;
