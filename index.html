@@ -381,7 +381,7 @@ async function showPromotionPayment(id){
 }
 async function showAdPayment(id){
  if(!user)return;
- const {data:a,error}=await db.from('avano_ads').select('id,title,fee_amount,payment_status').eq('id',id).eq('user_id',user.id).maybeSingle();
+ const {data:a,error}=await db.from('avano_ads').select('id,title,ad_sequence,fee_amount,payment_status').eq('id',id).eq('user_id',user.id).maybeSingle();
  if(error||!a){toast('آگهی پیدا نشد.');return}
  if(!Number(a.fee_amount||0)){toast('این آگهی رایگان است.');return}
  if(a.payment_status==='submitted'){show(head('رسید در انتظار بررسی')+'<p>رسید پرداخت این آگهی ارسال شده و منتظر بررسی مدیریت است.</p>');return}
