@@ -55,6 +55,23 @@
 .app{padding-bottom:105px}
 @media(min-width:650px){.nav{left:50%;right:auto;transform:translateX(-50%);width:min(680px,calc(100% - 32px));bottom:12px}.nav button{font-size:11px}}
 
+
+/* Refined icon system for the six-item bottom navigation */
+.nav{gap:4px;padding:9px 7px 8px;border-radius:24px;background:rgba(255,255,255,.97);border:1px solid rgba(210,218,230,.9);box-shadow:0 12px 38px rgba(15,29,52,.18),0 2px 8px rgba(15,29,52,.06)}
+.nav button{min-height:58px;gap:4px;padding:5px 1px;color:#8993a4;font-size:10px;font-weight:700;letter-spacing:-.15px}
+.nav button b{width:31px;height:29px;display:grid;place-items:center;font-size:0;line-height:1}
+.nav button b svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease,stroke-width .2s ease}
+.nav button.active{background:linear-gradient(180deg,#f2f5fa,#e9eef6);color:#172b49;box-shadow:inset 0 0 0 1px rgba(35,58,91,.045)}
+.nav button.active b{color:#b58a39;transform:translateY(-1px)}
+.nav button.active b svg{stroke-width:2.1}
+.nav button.active span{font-weight:900;color:#172b49}
+.nav button#postAd{min-height:60px;margin:0 2px;gap:4px;border-radius:18px;background:linear-gradient(145deg,#e2c477 0%,#c39a49 52%,#a97927 100%);color:#17243b;box-shadow:0 7px 16px rgba(157,117,43,.27),inset 0 1px 0 rgba(255,255,255,.55);font-weight:900}
+.nav button#postAd b{width:34px;height:31px;color:#17243b}
+.nav button#postAd b svg{width:27px;height:27px;stroke-width:2.2}
+.nav button#postAd span{color:#17243b;font-weight:900}
+.nav button:focus-visible{outline:2px solid #bd9548;outline-offset:2px}
+@media(max-width:370px){.nav{left:6px;right:6px;padding-left:4px;padding-right:4px;gap:2px}.nav button{font-size:9px}.nav button b svg{width:21px;height:21px}}
+
 /* Colorful AVANO welcome spotlight */
 .header{background:radial-gradient(circle at 88% 14%,#315d82 0,transparent 34%),linear-gradient(135deg,#101d36 0%,#1b3555 58%,#28496a 100%);padding-bottom:25px;overflow:hidden}
 .hero{padding-top:19px}
@@ -168,7 +185,14 @@ body{background:linear-gradient(180deg,#f7f8fb 0%,#f3f5f9 100%);color:#17243b}
 <section class="section"><div class="section-head"><h2 id="listingHeading">تازه‌های آوانو</h2><span class="muted" id="resultCount"></span></div><div class="toolbar" id="filters"><button class="chip active" data-sort="new">جدیدترین</button><button class="chip" data-sort="cheap">ارزان‌ترین</button><button class="chip" data-sort="expensive">گران‌ترین</button><button class="chip" data-sort="all">همه شهرها</button></div><div class="grid" id="listings"></div></section>
 <div class="footer">آوانو • هرچی می‌خوای، اینجاست!</div>
 </main></div>
-<nav class="nav"><button class="active" data-page="home"><b>⌂</b>خانه</button><button data-page="favorites"><b>♡</b>علاقه‌مندی</button><button id="postAd" style="color:#9a701f;font-weight:900"><b style="font-size:23px">＋</b>ثبت آگهی</button><button data-page="messages"><b>✉</b>پیام‌ها</button><button data-page="myads"><b>▤</b>آگهی‌های من</button><button data-page="profile"><b>♙</b>حساب من</button></nav>
+<nav class="nav" aria-label="ناوبری اصلی">
+<button class="active" data-page="home" aria-label="خانه"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></b><span>خانه</span></button>
+<button data-page="favorites" aria-label="علاقه‌مندی"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></b><span>علاقه‌مندی</span></button>
+<button id="postAd" aria-label="ثبت آگهی"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></b><span>ثبت آگهی</span></button>
+<button data-page="messages" aria-label="پیام‌ها"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.5-3A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg></b><span>پیام‌ها</span></button>
+<button data-page="myads" aria-label="آگهی‌های من"><b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg></b><span>آگهی‌های من</span></button>
+<button data-page="profile" aria-label="حساب من"><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></b><span>حساب من</span></button>
+</nav>
 <div id="modalRoot"></div><div id="toast" class="toast hide"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
