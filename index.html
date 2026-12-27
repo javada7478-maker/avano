@@ -602,6 +602,16 @@ body{background-image:url("./assets/avano-imperial-pattern.svg")!important;backg
 .detail-contact{background:#fff0d2f2!important;border-color:#d2a04b!important}
 @media(max-width:390px){.header{height:clamp(275px,78vw,330px)!important;padding:11px 10px 12px!important;background-position:34% center!important}.brand{font-size:28px!important}.searchbox{height:50px!important}.search-icon-btn{min-width:46px!important;width:46px!important}.wrap{padding:8px 8px 20px!important}.section{padding:8px!important}.category{flex-basis:72px!important;min-height:96px!important}.photo{flex-basis:29%!important;width:29%!important;min-width:29%!important;min-height:100px!important}.card{min-height:102px!important}.heart{flex-basis:28px!important;width:28px!important;font-size:19px!important}.nav button{font-size:8px!important}.nav button#postAd b{width:48px!important;height:42px!important}}
 @media(min-width:650px){.header{height:390px!important}.wrap{padding:12px 22px 35px!important}.category{flex:1 1 0!important;max-width:120px!important;min-height:120px!important}.photo{min-height:140px!important}.card{min-height:142px!important}}
+
+/* FIX: force the real photographic Persepolis asset on the header.
+   This shorthand must come after all earlier .header rules. */
+.header{
+ background:#071b31 url("./assets/avano-persepolis-real-hero.webp") center 43%/cover no-repeat!important;
+ background-color:#071b31!important;
+}
+@media(max-width:390px){
+ .header{background:#071b31 url("./assets/avano-persepolis-real-hero.webp") 34% center/cover no-repeat!important}
+}
 </style>
 </head>
 <body>
