@@ -1,5 +1,5 @@
 -- Secure, row-scoped access to payment metadata.
--- Public callers receive approved ads with private payment fields removed.
+-- Public callers receive approved ads with internal/payment fields filtered out.
 CREATE OR REPLACE FUNCTION public.avano_secure_rows(
   p_kind text,
   p_scope text DEFAULT 'own',
@@ -38,11 +38,14 @@ BEGIN
   IF p_kind='ads' THEN
     RETURN QUERY
     SELECT CASE WHEN p_scope='public'
-      THEN (to_jsonb(a) - 'payment_status' - 'payment_receipt_path')
-           || jsonb_build_object('avano_categories',
-                CASE WHEN c.name IS NULL THEN NULL ELSE jsonb_build_object('name',c.name) END)
+      THEN (
+        SELECT COALESCE(jsonb_object_agg(e.key,e.value),'{}'::jsonb)
+        FROM jsonb_each(to_jsonb(a)) AS e(key,value)
+        WHERE e.key !~* '(payment|receipt|transaction|internal|admin|moderation)'
+      ) || jsonb_build_object('avano_categories',
+           CASE WHEN c.name IS NULL THEN NULL ELSE jsonb_build_object('name',c.name) END)
       ELSE to_jsonb(a) || jsonb_build_object('avano_categories',
-                CASE WHEN c.name IS NULL THEN NULL ELSE jsonb_build_object('name',c.name) END)
+           CASE WHEN c.name IS NULL THEN NULL ELSE jsonb_build_object('name',c.name) END)
       END
     FROM public.avano_ads a
     LEFT JOIN public.avano_categories c ON c.id=a.category_id
