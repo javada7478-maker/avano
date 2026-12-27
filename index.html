@@ -279,23 +279,82 @@ body{background:linear-gradient(180deg,rgba(10,22,42,.92),rgba(10,22,42,.88)),ur
 .toast{background:#142746!important;border:1px solid #d8b15e;color:#fff4d8}
 @media(max-width:600px){body{background-size:420px auto!important}.app{border:0}.header{border-radius:0 0 21px 21px}.nav{padding-bottom:calc(7px + env(safe-area-inset-bottom))}}
 
+
+/* PERSEPOLIS ROYAL REFERENCE REDESIGN */
+:root{--navy:#071a31;--navy2:#123453;--gold:#e5b64f;--bg:#efe4cc;--ink:#251a12;--muted:#786348;--line:#c89a48;--white:#fff0d0;--shadow:0 7px 18px #24170825}
+html,body{background:#07182c!important}
+body{background-color:#07182c!important;background-image:url("./assets/avano-imperial-pattern.svg")!important;background-size:460px auto!important;background-repeat:repeat!important;background-attachment:fixed!important}
+.app{background:linear-gradient(180deg,#ead8b5 0%,#f7e9ca 36%,#ead7ae 100%);border:2px solid #9a6a2b;box-shadow:0 0 0 3px #f0ca70,0 0 34px #0008}
+.header{min-height:410px;padding:20px 18px 22px;background:#071a31 url("./assets/avano-persepolis-hero.svg") center 42%/cover no-repeat!important;border:3px solid #d5a548;border-top:0;border-radius:0 0 25px 25px;box-shadow:0 8px 22px #1a1008aa;display:flex;flex-direction:column;justify-content:space-between}
+.header:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,19,36,.12) 0%,rgba(5,19,36,.02) 46%,rgba(5,19,36,.58) 100%);pointer-events:none}
+.header>*{position:relative;z-index:1}
+.topbar{flex-direction:row-reverse;align-items:flex-start}
+.brand{font-size:clamp(30px,7vw,46px);color:#ffd36b!important;text-shadow:0 2px 3px #4a2608,0 0 16px #f4c05b!important}
+.tag{color:#ffe3a2!important;font-weight:800;text-shadow:0 2px 4px #071326}
+.profile-btn{background:linear-gradient(135deg,#102b47,#07182c)!important;border:2px solid #e8bd60!important;border-radius:24px!important;color:#ffe4a1!important;font-weight:900;box-shadow:0 3px 12px #0008}
+.notify-btn{background:#0b2947!important;border:2px solid #d8aa4d!important;color:#ffd36b!important}
+.hero{padding:18px 0 0;margin-top:auto}
+.hero h1{font-size:clamp(20px,5vw,29px);color:#fff0c8!important;text-shadow:0 2px 5px #1c1007,0 0 12px #000!important}
+.hero p{color:#ffebc1!important;font-weight:700;text-shadow:0 2px 4px #000}
+.searchbox{background:#ffedc9!important;border:3px solid #d7a64b!important;border-radius:35px!important;padding:5px!important;box-shadow:0 4px 15px #0007!important}
+.searchbox input{color:#4b3219!important;font-weight:700}
+.searchbox input::placeholder{color:#94744a}
+.primary,.action,.fab{background:linear-gradient(145deg,#ffe18a,#d79a2e 60%,#a96d20)!important;color:#291a0b!important;border:2px solid #ffdf85!important;box-shadow:inset 0 1px 0 #fff6,0 4px 12px #51300d55!important;font-weight:900}
+.wrap{padding:15px 13px 28px}
+.section{margin:18px 0 24px}
+.section-head{padding:0 4px 8px;border-bottom:2px solid #c99a45}
+.section-head h2{color:#142a45!important;font-weight:900}
+.section-head .muted{color:#795c35!important}
+.categories{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.category{min-height:112px;background:linear-gradient(145deg,#123452,#071a30)!important;color:#ffe3a0!important;border:2px solid #d6a64e!important;border-radius:18px!important;box-shadow:inset 0 0 0 2px #071a30,inset 0 0 0 4px #b47c2d,0 5px 10px #35200d55!important;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:9px 4px}
+.category .emoji{font-size:29px;filter:drop-shadow(0 2px 2px #000)}
+.category.active,.category:hover{background:linear-gradient(145deg,#eac15e,#a96d24)!important;color:#10243a!important;border-color:#fff0a8!important}
+.toolbar{padding:9px 0 13px}
+.chip{background:#fff0d2!important;border:1px solid #c99b4c!important;color:#62441e!important;font-weight:800}
+.chip.active{background:#0b2947!important;color:#ffdc88!important;border-color:#e0b452!important}
+.grid{display:grid;grid-template-columns:1fr!important;gap:12px}
+.card{display:flex;flex-direction:row;align-items:stretch;background:linear-gradient(135deg,#fff1d2,#f4dfb6)!important;border:3px solid #c38b35!important;border-radius:20px!important;box-shadow:inset 0 0 0 2px #fff5d8,0 5px 14px #2c1a0c35!important;min-height:132px}
+.photo{order:2;flex:0 0 34%;width:34%;height:auto;min-height:124px;background:#e7d0a4!important;border-right:2px solid #c79642}
+.photo img{object-fit:cover}
+.cardbody{order:1;flex:1;min-width:0;padding:13px 12px;background:transparent!important;display:flex;flex-direction:column;justify-content:center}
+.card h3{font-size:15px;white-space:normal;line-height:1.55;color:#281a0c}
+.price{color:#805018!important;background:#f3c65e;border:1px solid #dba63e;border-radius:24px;padding:4px 10px;display:inline-block;align-self:flex-start;margin-top:8px;font-size:13px}
+.city{color:#73542d!important;font-weight:700}
+.heart{z-index:2;background:#fff0d5!important;color:#9e6d27!important;border:1px solid #d4a34d!important}
+.nav{background:linear-gradient(180deg,#0d2a47,#06182d)!important;border:2px solid #d5a64d!important;border-bottom:0!important;box-shadow:0 -6px 18px #0008!important;border-radius:20px 20px 0 0;justify-content:space-around;gap:2px;padding:7px 5px calc(7px + env(safe-area-inset-bottom))}
+.nav button{color:#e8ce91!important;min-width:0;flex:1;font-size:10px;font-weight:800}
+.nav button b{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 3px}
+.nav button svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav button.active{color:#ffdc83!important}
+.nav button.active b{background:linear-gradient(145deg,#ffe18a,#c48a2d)!important;border:1px solid #fff0ae;border-radius:10px;color:#10243b!important}
+.nav button#postAd{flex:1.35;color:#ffdf8a!important}
+.nav button#postAd b{width:58px;height:48px;border-radius:18px 18px 12px 12px;background:linear-gradient(145deg,#ffe18a,#d59a35)!important;border:2px solid #fff0a5;color:#182943!important;box-shadow:0 0 0 3px #85551e,0 3px 12px #0007}
+.nav button#postAd span{font-size:10px;color:#ffe5a0}
+.footer{color:#8a693b!important}
+.profile-card,.sheet,.modal .sheet,.seller-card,.support-chat,.support-log{background:#fff0d2!important;border-color:#c99a4b!important}
+.field,.searchbox input,input,textarea,select{border-color:#c99a4b!important;background:#fff6e3}
+.field:focus,input:focus,textarea:focus,select:focus{border-color:#a66d21!important;box-shadow:0 0 0 3px #d8b15e35}
+.secondary{background:#f4dfb6!important;color:#263957!important;border:1px solid #c99a4b!important}
+.toast{background:#0b2947!important;border:1px solid #d8b15e!important;color:#fff4d8!important}
+@media(max-width:600px){.header{min-height:390px;background-position:46% center!important;padding:15px 13px 20px}.hero{padding-top:12px}.wrap{padding:12px 10px 24px}.categories{gap:7px}.category{min-height:104px;font-size:11px}.photo{flex-basis:34%;width:34%;min-height:118px}.cardbody{padding:10px 9px}.card h3{font-size:13px}.nav{left:7px;right:7px;bottom:0}.app{border-left:0;border-right:0}}
+@media(min-width:650px){.header{min-height:500px}.categories{grid-template-columns:repeat(8,minmax(0,1fr))}.category{min-height:125px}.wrap{padding:22px}.grid{grid-template-columns:1fr!important}.photo{flex-basis:24%;width:24%;min-height:150px}}
+
 </style>
 </head>
 <body>
 <div class="app">
-<header class="header"><div class="topbar"><div><div class="brand">آوانو</div><div class="tag">بازار آنلاین خرید و فروش</div></div><div class="top-actions"><button class="notify-btn hide" id="adminNotify" title="درخواست‌های تأیید" aria-label="درخواست‌های تأیید">🔔<span class="notify-count hide" id="adminNotifyCount">0</span></button><button class="profile-btn" id="profileTop">حساب من</button></div></div><div class="hero"><h1>هرچی می‌خوای، اینجاست!</h1><p>کالا و خدمات موردنظرت رو پیدا کن یا آگهی خودت رو ثبت کن.</p><div class="searchbox"><input id="search" placeholder="مثلاً موبایل، خودرو، خدمات..." aria-label="جستجو"><button class="primary" id="searchBtn">جستجو</button></div></div></header>
+<header class="header"><div class="topbar"><div><div class="brand">آوانو</div><div class="tag">بازار آنلاین خرید و فروش</div></div><div class="top-actions"><button class="notify-btn hide" id="adminNotify" title="درخواست‌های تأیید" aria-label="درخواست‌های تأیید">🔔<span class="notify-count hide" id="adminNotifyCount">0</span></button><button class="profile-btn" id="profileTop">ورود / ثبت‌نام</button></div></div><div class="hero"><h1>بازار آنلاین آگهی‌های ایران</h1><p>کالا و خدمات موردنظرت را از سراسر ایران پیدا کن.</p><div class="searchbox"><input id="search" placeholder="مثلاً موبایل، خودرو، خدمات..." aria-label="جستجو"><button class="primary" id="searchBtn">جستجو</button></div></div></header>
 <main class="wrap">
 <section class="section" id="homeCategories"><div class="section-head"><h2>دسته‌بندی‌ها</h2><span class="muted">انتخاب دسته موردنظر</span></div><div class="categories" id="categories"></div></section>
 <section class="section"><div class="section-head"><h2 id="listingHeading">تازه‌های آوانو</h2><span class="muted" id="resultCount"></span></div><div class="toolbar" id="filters"><button class="chip active" data-sort="new">جدیدترین</button><button class="chip" data-sort="cheap">ارزان‌ترین</button><button class="chip" data-sort="expensive">گران‌ترین</button><button class="chip" data-sort="all">همه شهرها</button></div><div class="grid" id="listings"></div></section>
 <div class="footer">آوانو • هرچی می‌خوای، اینجاست!</div>
 </main></div>
 <nav class="nav" aria-label="ناوبری اصلی">
-<button class="active" data-page="home" aria-label="خانه"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></b><span>خانه</span></button>
-<button data-page="favorites" aria-label="علاقه‌مندی"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></b><span>علاقه‌مندی</span></button>
-<button id="postAd" aria-label="ثبت آگهی"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></b><span>ثبت آگهی</span></button>
+<button data-page="profile" aria-label="پشتیبانی" id="navSupport"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="12" width="4" height="7" rx="2"/><rect x="17" y="12" width="4" height="7" rx="2"/><path d="M17 19q-1 3-6 3"/></svg></b><span>پشتیبانی</span></button>
+<button data-page="reports" aria-label="گزارش‌ها"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></b><span>گزارش‌ها</span></button>
+<button id="postAd" aria-label="ثبت آگهی رایگان"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></b><span>ثبت آگهی رایگان</span></button>
 <button data-page="messages" aria-label="پیام‌ها"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.5-3A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg></b><span>پیام‌ها</span></button>
-<button data-page="myads" aria-label="آگهی‌های من"><b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg></b><span>آگهی‌های من</span></button>
-<button data-page="profile" aria-label="حساب من"><b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></b><span>حساب من</span></button>
+<button class="active" data-page="home" aria-label="خانه"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></b><span>خانه</span></button>
 </nav>
 <div id="modalRoot"></div><div id="toast" class="toast hide"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -604,6 +663,7 @@ function form(){if(!user){auth();toast('برای ثبت آگهی ابتدا وا
 async function saveAd(){let title=$('aTitle').value.trim(),cat=$('aCat').value,city=$('aCity').value.trim(),price=Number($('aPrice').value||0),file=$('aImage').files[0];if(!title||!cat||!city||price<0){toast('عنوان، دسته‌بندی و شهر را کامل کن.');return}let image_urls=[],uploadedImagePath=null;if(file){if(!['image/jpeg','image/png','image/webp'].includes(file.type)){toast('فقط عکس‌های JPG، PNG یا WEBP قابل قبول هستند.');return}if(file.size>5*1024*1024){toast('حجم عکس باید کمتر از ۵ مگابایت باشد.');return}let ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg',path=user.id+'/'+crypto.randomUUID()+'.'+ext;let up=await db.storage.from('avano-images').upload(path,file,{upsert:false});if(up.error){toast('بارگذاری عکس: '+up.error.message);return}uploadedImagePath=path;let pub=db.storage.from('avano-images').getPublicUrl(path);image_urls=[pub.data.publicUrl]}let payload={user_id:user.id,category_id:categories.some(c=>c.id===cat)?cat:null,title,description:$('aDesc').value.trim()+'\n\n[[AVANO_DETAILS]]'+JSON.stringify(collectSpecs()),price,city,image_urls,status:'pending'};const {data:createdAd,error}=await db.from('avano_ads').insert(payload).select('id,ad_sequence,fee_amount,payment_status').single();if(error){if(uploadedImagePath)await db.storage.from('avano-images').remove([uploadedImagePath]);toast('ثبت آگهی ناموفق: '+error.message);return}close();page='myads';await refresh();if(Number(createdAd.fee_amount||0)>0){toast('آگهی ثبت شد؛ برای بررسی مدیر ابتدا هزینه را پرداخت و رسید را ارسال کن.');await showAdPayment(createdAd.id)}else{toast('آگهی رایگان ثبت شد و در انتظار تأیید مدیر است.')}}
 $('adminNotify').onclick=()=>{if(!user||!profileData.is_admin)return;page='admin';close();refresh()};$('searchBtn').onclick=async()=>{query=$('search').value.trim();page='home';category='';await refresh()};$('search').addEventListener('keydown',e=>{if(e.key==='Enter')$('searchBtn').click()});$('postAd').onclick=form;$('profileTop').onclick=profile;
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=async()=>{page=b.dataset.page;if(page==='admin')adminAdPage=0;if(page==='reports')reportPage=0;if(page==='messages')conversationPage=0;category='';query='';$('search').value='';if(page==='profile'){profile();return}if((page==='myads'||page==='messages')&&!user){auth();return}await refresh()});
+$('navSupport').onclick=supportBot;
 (async()=>{const {data}=await db.auth.getSession();user=data.session?.user||null;if(user)await syncProfile();startAdminNotifications();await loadCategories();await refresh();db.auth.onAuthStateChange(async(_event,session)=>{user=session?.user||null;if(user)await syncProfile();else profileData={};startAdminNotifications();if(page==='myads'&&!user)page='home';await refresh()})})();
 })();
 </script></body></html>

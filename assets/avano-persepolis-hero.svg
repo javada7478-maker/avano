@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#08182c"/><stop offset=".38" stop-color="#17385a"/><stop offset=".72" stop-color="#e7a65a"/><stop offset="1" stop-color="#f8d08a"/></linearGradient>
+ <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#f4d18a"/><stop offset=".5" stop-color="#b77a38"/><stop offset="1" stop-color="#68401f"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff0a8"/><stop offset=".45" stop-color="#e8b84e"/><stop offset="1" stop-color="#8f5a1b"/></linearGradient>
+ <pattern id="orn" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M24 2 31 16 46 24 31 32 24 46 17 32 2 24 17 16Z" fill="none" stroke="#d8a84e" stroke-width="1" opacity=".22"/><circle cx="24" cy="24" r="3" fill="#eac36b" opacity=".25"/></pattern>
+ <filter id="glow"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<rect width="1200" height="620" fill="url(#sky)"/>
+<circle cx="875" cy="345" r="95" fill="#ffe5a0" opacity=".55" filter="url(#glow)"/><circle cx="875" cy="345" r="42" fill="#fff0bd" opacity=".85"/>
+<path d="M0 395Q180 340 350 390T700 385T1200 360V620H0Z" fill="#503b2a" opacity=".35"/>
+<g fill="url(#stone)" stroke="#75451f" stroke-width="5">
+ <path d="M230 420V235h80v185zM210 230h120l-18-22h-84zM220 205l-10-24 110 0-10 24z"/>
+ <path d="M345 420V210h74v210zM328 205h108l-14-23h-80zM337 181l-8-22h98l-8 22z"/>
+ <path d="M450 420V240h76v180zM432 235h112l-16-22h-80z"/>
+ <path d="M565 420V195h82v225zM546 190h120l-18-24h-84zM560 166l-8-22h100l-8 22z"/>
+ <path d="M690 420V235h78v185zM672 230h114l-17-23h-80z"/>
+ <path d="M810 420V210h78v210zM792 205h114l-17-23h-80zM805 182l-8-22h100l-8 22z"/>
+ <path d="M930 420V245h78v175zM912 240h114l-17-23h-80z"/>
+ <path d="M1045 420V220h78v200zM1027 215h114l-17-23h-80z"/>
+</g>
+<g fill="#40291c" opacity=".7"><path d="M0 432h1200v38H0z"/><path d="M190 450h920v18H190z"/></g>
+<g fill="none" stroke="#f1ca75" stroke-width="5" opacity=".8"><path d="M0 474h1200M0 492h1200"/><path d="M250 430v-190m100 190V215m110 215V245m145 185V200m130 230V240m130 190V215m125 215V250m120 180V225"/></g>
+<!-- monumental winged guardian -->
+<g transform="translate(-28 145)" stroke="#6b421e" stroke-width="7" stroke-linejoin="round">
+ <path d="M40 315Q15 210 60 95Q105 10 220 0Q300 12 330 105L305 315Z" fill="url(#stone)"/>
+ <path d="M65 130Q5 65 0 12Q100 30 180 92Q240 45 300 35Q285 120 225 160Q160 190 65 130Z" fill="url(#gold)"/>
+ <path d="M45 145Q145 170 260 125M35 175Q145 200 275 155M40 205Q150 225 285 185" fill="none" stroke="#f9d98e" stroke-width="11"/>
+ <path d="M95 50Q150 -35 235 20L265 82Q205 115 130 95Z" fill="url(#gold)"/>
+ <path d="M112 30l-18-50 30 22 22-38 15 38 36-26 4 52" fill="none" stroke="#f5d17b" stroke-width="12"/>
+ <path d="M215 75q35-25 64 0l-8 72q-35 45-72 0z" fill="#c18a48"/>
+ <circle cx="236" cy="105" r="8" fill="#1b1b1b"/><path d="M210 150q30 30 68 0l-15 80q-28 25-48-2z" fill="#8a572d"/>
+ <path d="M100 260q70-45 150 0l35 65H75z" fill="url(#gold)"/>
+</g>
+<!-- faravahar emblem -->
+<g transform="translate(735 52)" fill="url(#gold)" stroke="#8a571d" stroke-width="3">
+ <path d="M0 58Q-120 0-205 34q72 10 126 57Q-70 68 0 82Q70 68 79 91q54-47 126-57Q120 0 0 58Z"/>
+ <path d="M0 55q-15-28 0-45q15 17 0 45l18 42H-18Z"/>
+ <circle cx="0" cy="4" r="18"/><path d="M-10 90q-28 30-42 63 45-15 52-41 7 26 52 41Q38 120 10 90Z"/>
+ <path d="M-70 64Q-115 70-140 102q52-7 82-23M70 64q45 6 70 38-52-7-82-23" fill="none" stroke-width="8"/>
+</g>
+<rect width="1200" height="620" fill="url(#orn)"/>
+<path d="M0 12H1200M0 22H1200M0 596H1200M0 608H1200" stroke="url(#gold)" stroke-width="7"/>
+</svg>
